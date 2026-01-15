@@ -5,6 +5,7 @@ import { promises as fs } from "fs";
 import { getCourse, getTopic } from "@/lib/catalog";
 import { parseFile } from "@/lib/file-parsers";
 import { evaluateSubmission } from "@/lib/evaluation";
+import type { EvaluationResult } from "@/lib/evaluation";
 import { getSubmissionDir } from "@/lib/storage";
 import { saveSubmission } from "@/lib/submissions";
 
@@ -111,11 +112,11 @@ export async function POST(request: Request) {
   const storagePath = path.join(submissionDir, safeName);
   await fs.writeFile(storagePath, buffer);
 
-  let evaluation = {
-    status: "peer_review" as const,
-    aiScore: undefined as number | undefined,
-    aiSummary: undefined as string | undefined,
-    aiFeedback: undefined as string | undefined,
+  let evaluation: EvaluationResult = {
+    status: "peer_review",
+    aiScore: undefined,
+    aiSummary: undefined,
+    aiFeedback: undefined,
   };
 
   try {
